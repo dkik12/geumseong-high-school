@@ -2,7 +2,7 @@ name: Publish facility images
 on:
   push:
     paths:
-      - 'geumseong_places_26.zip'
+      - 'archives/geumseong_places_26.zip'
       - '.github/workflows/publish-facility-assets.yml'
   workflow_dispatch:
 permissions:
@@ -20,15 +20,17 @@ jobs:
           python - <<'PY'
           from zipfile import ZipFile
           from pathlib import Path
-          with ZipFile('geumseong_places_26.zip') as z:
+          dest = Path("assets/images/facilities")
+          dest.mkdir(parents=True, exist_ok=True)
+          with ZipFile('archives/geumseong_places_26.zip') as z:
               files = [n for n in z.namelist() if n.endswith('.webp')]
               assert len(files) == 26
               for n in files:
                   data = z.read(n)
                   assert data[:4] == b'RIFF' and data[8:12] == b'WEBP'
-                  Path(Path(n).name).write_bytes(data)
+                  (dest / Path(n).name).write_bytes(data)
           PY
-          git add -- '*.webp'
+          git add -- assets/images/facilities/
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
