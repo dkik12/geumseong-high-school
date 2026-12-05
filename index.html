@@ -158,7 +158,7 @@ function home(){return '<div class="hero school-hero">'+schoolView+'<img class="
 const schoolMotto="바르게 배우고, 함께 빛나라";
 const schoolHistory=[
  ["1988. 03","금성고등학교 개교","배움과 성장을 중심으로 하는 지역 고등학교로 출발."],
- ["1993. 02","제1회 졸업 이후 교육 기반 확장","학습과 학생 자치 활동을 꾸준히 발전시킴."],
+ ["1991. 02","제1회 졸업식","첫 졸업생을 배출하며 금성고의 새로운 전통을 시작함."],
  ["2002. 03","도서관 및 동아리 활동 공간 정비","독서와 학생 주도 활동을 지원하는 공간을 확충."],
  ["2006. 03","학생 생활 시설 개선","라운지와 편의시설을 중심으로 교내 생활 환경을 개선."],
  ["현재","금성고의 새로운 이야기","학생과 교직원이 함께하는 학교생활과 다양한 이야기가 이어짐."]
@@ -223,7 +223,7 @@ function neighborhoodMap(){
  art+=isoLine([[291,0],[291,715]],"#fafaf7",1.2,"9 7")+isoLine([[0,504],[820,504]],"#fafaf7",1.2,"9 7");
  art+=neighborhoodPlaces.slice().sort((a,b)=>(a.x+a.y+a.w+a.d)-(b.x+b.y+b.w+b.d)).map(isoLocation).join("");
  art+=neighborhoodPlaces.map(isoLabel).join("");
- const svg='<svg class="region-map iso-map" viewBox="0 0 1300 790" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="regionMapTitle regionMapDesc"><title id="regionMapTitle">금성고 입체 세계관 지도</title><desc id="regionMapDesc">가상의 학교와 공원, 상가, 여가 및 주거 건물의 입체 조감도입니다. 장소 선택 시 상세 안내로 이동합니다.</desc><rect width="1300" height="790" fill="#e4ece3"/><g transform="translate(50 46)">'+art+'</g><text x="40" y="738" font-size="21" font-weight="800" fill="#365667">GEUMSEONG</text><text x="40" y="760" font-size="12" fill="#61776d">WORLD MAP · ISOMETRIC VIEW</text></svg>';
+ const svg='<svg class="region-map iso-map" viewBox="0 0 1360 850" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="regionMapTitle regionMapDesc"><title id="regionMapTitle">금성고 입체 세계관 지도</title><desc id="regionMapDesc">가상의 학교와 공원, 상가, 여가 및 주거 건물의 입체 조감도입니다. 장소 선택 시 상세 안내로 이동합니다.</desc><rect width="1360" height="850" fill="#e4ece3"/><g transform="translate(50 46)">'+art+'</g><text x="40" y="738" font-size="21" font-weight="800" fill="#365667">GEUMSEONG</text><text x="40" y="760" font-size="12" fill="#61776d">WORLD MAP · ISOMETRIC VIEW</text></svg>';
  const legend='<div class="floor-key"><span><i style="background:#8ca6b8"></i>학교</span><span><i style="background:#7b9f72"></i>공원</span><span><i style="background:#d4ab78"></i>상업</span><span><i style="background:#8e9ebd"></i>여가</span><span><i style="background:#a69bb7"></i>주거</span></div>';
  return page("금성고 지도","학교와 주변 마을을 입체 조감도로 둘러보세요.",'<div class="map-actions" style="margin-bottom:18px"><a class="btn outline" href="#campus">← 학교시설</a><a class="btn" href="#map">교내 배치도 보기 →</a></div><section class="section region-map-wrap"><p class="region-map-help">좌우로 스크롤하여 지도를 둘러보세요.</p><div class="region-map-scroll">'+svg+'</div><div class="region-map-caption">'+legend+'<p>건물이나 이름을 클릭하면 기존 시설 사진과 안내가 열립니다.</p></div><p class="floor-note">가상 세계관의 입체 개념도이며 위치·거리·건물 형태는 임시 설정입니다. 실제 지리나 이동 경로를 나타내지 않습니다.</p></section><section class="section">'+heading("교외 장소 10곳","#album","학교앨범 →")+campusCards(outside)+'</section>');
 }
