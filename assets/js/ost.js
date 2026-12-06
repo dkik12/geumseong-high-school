@@ -4,19 +4,168 @@ const root=document.querySelector("#ostDock");if(!root)return;
 const $=id=>document.getElementById(id);
 const audio=$("ostAudio"),seek=$("ostSeek"),volume=$("ostVolume"),panel=$("ostPanel");
 const themes={
- main:{place:"메인 테마",cover:"playground.webp",color:"#eb9db7",symbol:"flower"},
- gate:{place:"학교 정문",cover:"gate.webp",color:"#f0ba8d",symbol:"bell"},
- classroom:{place:"교실",cover:"classroom.webp",color:"#8fc8ee",symbol:"pencil"},
- corridor:{place:"복도",cover:"corridor.webp",color:"#eed18a",symbol:"sun"},
- library:{place:"도서관",cover:"library.webp",color:"#c8ae90",symbol:"book"},
- club:{place:"동아리실",cover:"club-room.webp",color:"#bb9deb",symbol:"note"},
- cafeteria:{place:"급식실",cover:"cafeteria.webp",color:"#f3a76e",symbol:"meal"},
- cafe:{place:"카페",cover:"cafe.webp",color:"#c99f85",symbol:"cup"},
- park:{place:"공원",cover:"park.webp",color:"#9dcc9d",symbol:"leaf"},
- pc:{place:"PC방",cover:"pc-room.webp",color:"#75c9ed",symbol:"gamepad"},
- room:{place:"개인 방",cover:"bedroom.webp",color:"#aba5e5",symbol:"moon"},
- rooftop:{place:"옥상",cover:"rooftop.webp",color:"#f4ab91",symbol:"cloud"},
- living:{place:"아파트 거실",cover:"living-room.webp",color:"#e1c48a",symbol:"house"}
+ "main": {
+  "place": "메인 테마",
+  "cover": "playground.webp",
+  "color": "#eb9db7",
+  "symbol": "flower"
+ },
+ "gate": {
+  "place": "학교 정문",
+  "cover": "gate.webp",
+  "color": "#f0ba8d",
+  "symbol": "bell"
+ },
+ "classroom": {
+  "place": "교실",
+  "cover": "classroom.webp",
+  "color": "#8fc8ee",
+  "symbol": "pencil"
+ },
+ "corridor": {
+  "place": "복도",
+  "cover": "corridor.webp",
+  "color": "#eed18a",
+  "symbol": "sun"
+ },
+ "library": {
+  "place": "도서관",
+  "cover": "library.webp",
+  "color": "#c8ae90",
+  "symbol": "book"
+ },
+ "club": {
+  "place": "동아리실",
+  "cover": "club-room.webp",
+  "color": "#bb9deb",
+  "symbol": "note"
+ },
+ "cafeteria": {
+  "place": "급식실",
+  "cover": "cafeteria.webp",
+  "color": "#f3a76e",
+  "symbol": "meal"
+ },
+ "cafe": {
+  "place": "카페",
+  "cover": "cafe.webp",
+  "color": "#c99f85",
+  "symbol": "cup"
+ },
+ "park": {
+  "place": "공원",
+  "cover": "park.webp",
+  "color": "#9dcc9d",
+  "symbol": "leaf"
+ },
+ "pc": {
+  "place": "PC방",
+  "cover": "pc-room.webp",
+  "color": "#75c9ed",
+  "symbol": "gamepad"
+ },
+ "room": {
+  "place": "개인 방",
+  "cover": "bedroom.webp",
+  "color": "#aba5e5",
+  "symbol": "moon"
+ },
+ "rooftop": {
+  "place": "옥상",
+  "cover": "rooftop.webp",
+  "color": "#f4ab91",
+  "symbol": "cloud"
+ },
+ "living": {
+  "place": "아파트 거실",
+  "cover": "living-room.webp",
+  "color": "#e1c48a",
+  "symbol": "house"
+ },
+ "stairs": {
+  "place": "중앙 계단",
+  "cover": "stairs.webp",
+  "color": "#b2c9e2",
+  "symbol": "steps"
+ },
+ "auditorium": {
+  "place": "강당",
+  "cover": "auditorium.webp",
+  "color": "#e9bc70",
+  "symbol": "spotlight"
+ },
+ "playground": {
+  "place": "운동장",
+  "cover": "playground.webp",
+  "color": "#80c6a0",
+  "symbol": "ball"
+ },
+ "teachers": {
+  "place": "교무실",
+  "cover": "teachers-office.webp",
+  "color": "#95b7c6",
+  "symbol": "pen"
+ },
+ "principal": {
+  "place": "교장실",
+  "cover": "principal-office.webp",
+  "color": "#c4b08c",
+  "symbol": "clock"
+ },
+ "lounge": {
+  "place": "라운지",
+  "cover": "lounge.webp",
+  "color": "#a6c8ce",
+  "symbol": "sofa"
+ },
+ "store": {
+  "place": "매점·자판기",
+  "cover": "school-store.webp",
+  "color": "#edbf85",
+  "symbol": "snack"
+ },
+ "nurse": {
+  "place": "보건실",
+  "cover": "nurse-office.webp",
+  "color": "#a6d7c5",
+  "symbol": "cross"
+ },
+ "restroom": {
+  "place": "화장실",
+  "cover": "restroom.webp",
+  "color": "#9bcfdf",
+  "symbol": "drop"
+ },
+ "snackshop": {
+  "place": "분식집",
+  "cover": "snack-shop.webp",
+  "color": "#ef9a88",
+  "symbol": "bowl"
+ },
+ "cinema": {
+  "place": "영화관",
+  "cover": "cinema.webp",
+  "color": "#b49ade",
+  "symbol": "film"
+ },
+ "karaoke": {
+  "place": "노래방",
+  "cover": "karaoke.webp",
+  "color": "#e99bce",
+  "symbol": "mic"
+ },
+ "clothing": {
+  "place": "옷가게",
+  "cover": "clothing-store.webp",
+  "color": "#d6a9bd",
+  "symbol": "shirt"
+ },
+ "convenience": {
+  "place": "편의점",
+  "cover": "convenience-store.webp",
+  "color": "#a9ce91",
+  "symbol": "bag"
+ }
 };
 const tracks=[
  {
@@ -69,26 +218,26 @@ const tracks=[
   "licenseName": "CC BY 4.0"
  },
  {
-  "theme": "library",
-  "title": "Memories6 (Piano)",
-  "artist": "PeriTune",
+  "theme": "stairs",
+  "title": "Local Forecast",
+  "artist": "Kevin MacLeod",
   "sources": [
-   "https://peritune.com/music/PerituneMaterial_Memories6_Piano.mp3"
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast.mp3"
   ],
-  "source": "https://peritune.com/freematerial_list/",
-  "credit": "Memories6 (Piano) — PeriTune (peritune.com)",
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Local%20Forecast",
+  "credit": "Local Forecast — Kevin MacLeod (incompetech.com)",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "licenseName": "CC BY 4.0"
  },
  {
-  "theme": "club",
-  "title": "Breeze4",
-  "artist": "PeriTune",
+  "theme": "auditorium",
+  "title": "Carefree",
+  "artist": "Kevin MacLeod",
   "sources": [
-   "https://peritune.com/music/PerituneMaterial_Breeze4.mp3"
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3"
   ],
-  "source": "https://peritune.com/freematerial_list/",
-  "credit": "Breeze4 — PeriTune (peritune.com)",
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Carefree",
+  "credit": "Carefree — Kevin MacLeod (incompetech.com)",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "licenseName": "CC BY 4.0"
  },
@@ -106,50 +255,26 @@ const tracks=[
   "licenseName": "CC BY 3.0 (원곡 CC BY 4.0)"
  },
  {
-  "theme": "cafe",
-  "title": "Teatime",
+  "theme": "club",
+  "title": "Breeze4",
   "artist": "PeriTune",
   "sources": [
-   "https://peritune.com/music/PerituneMaterial_Teatime.mp3"
+   "https://peritune.com/music/PerituneMaterial_Breeze4.mp3"
   ],
   "source": "https://peritune.com/freematerial_list/",
-  "credit": "Teatime — PeriTune (peritune.com)",
+  "credit": "Breeze4 — PeriTune (peritune.com)",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "licenseName": "CC BY 4.0"
  },
  {
-  "theme": "park",
-  "title": "Petite Walk",
-  "artist": "PeriTune",
+  "theme": "playground",
+  "title": "Life of Riley",
+  "artist": "Kevin MacLeod",
   "sources": [
-   "https://peritune.com/music/Peritune_Petite_Walk.mp3"
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Life%20of%20Riley.mp3"
   ],
-  "source": "https://peritune.com/petite_walk/",
-  "credit": "Petite Walk — PeriTune (peritune.com)",
-  "license": "https://creativecommons.org/licenses/by/4.0/",
-  "licenseName": "CC BY 4.0"
- },
- {
-  "theme": "pc",
-  "title": "Laid Back3 (Retro)",
-  "artist": "PeriTune",
-  "sources": [
-   "https://peritune.com/music/PerituneMaterial_Laid_Back3_Retro.mp3"
-  ],
-  "source": "https://peritune.com/freematerial_list/",
-  "credit": "Laid Back3 (Retro) — PeriTune (peritune.com)",
-  "license": "https://creativecommons.org/licenses/by/4.0/",
-  "licenseName": "CC BY 4.0"
- },
- {
-  "theme": "room",
-  "title": "RainDrop",
-  "artist": "PeriTune",
-  "sources": [
-   "https://peritune.com/music/PerituneMaterial_RainDrop.mp3"
-  ],
-  "source": "https://peritune.com/freematerial_list/",
-  "credit": "RainDrop — PeriTune (peritune.com)",
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Life%20of%20Riley",
+  "credit": "Life of Riley — Kevin MacLeod (incompetech.com)",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "licenseName": "CC BY 4.0"
  },
@@ -166,6 +291,186 @@ const tracks=[
   "licenseName": "CC BY 4.0"
  },
  {
+  "theme": "library",
+  "title": "Memories6 (Piano)",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_Memories6_Piano.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "Memories6 (Piano) — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "teachers",
+  "title": "Deliberate Thought",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Deliberate%20Thought.mp3"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Deliberate%20Thought",
+  "credit": "Deliberate Thought — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "principal",
+  "title": "Comfortable Mystery 2",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comfortable%20Mystery%202.mp3"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Comfortable%20Mystery%202",
+  "credit": "Comfortable Mystery 2 — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "lounge",
+  "title": "Porch Swing Days - slower",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Porch%20Swing%20Days%20-%20slower.mp3"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Porch%20Swing%20Days%20-%20slower",
+  "credit": "Porch Swing Days - slower — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "store",
+  "title": "Monkeys Spinning Monkeys",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Monkeys%20Spinning%20Monkeys",
+  "credit": "Monkeys Spinning Monkeys — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "nurse",
+  "title": "Comfortable Mystery",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comfortable%20Mystery.mp3"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Comfortable%20Mystery",
+  "credit": "Comfortable Mystery — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "restroom",
+  "title": "Sneaky Snitch",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Sneaky%20Snitch",
+  "credit": "Sneaky Snitch — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "snackshop",
+  "title": "Wallpaper",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wallpaper.mp3"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Wallpaper",
+  "credit": "Wallpaper — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "cafe",
+  "title": "Teatime",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_Teatime.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "Teatime — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "cinema",
+  "title": "Mesmerize",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Mesmerize.mp3"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Mesmerize",
+  "credit": "Mesmerize — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "karaoke",
+  "title": "Happy Alley",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Happy%20Alley.mp3"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Happy%20Alley",
+  "credit": "Happy Alley — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "pc",
+  "title": "Laid Back3 (Retro)",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_Laid_Back3_Retro.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "Laid Back3 (Retro) — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "clothing",
+  "title": "Fluffing a Duck",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluffing%20a%20Duck.mp3"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Fluffing%20a%20Duck",
+  "credit": "Fluffing a Duck — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "convenience",
+  "title": "Daily Beetle",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Daily%20Beetle.mp3"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Daily%20Beetle",
+  "credit": "Daily Beetle — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "park",
+  "title": "Petite Walk",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/Peritune_Petite_Walk.mp3"
+  ],
+  "source": "https://peritune.com/petite_walk/",
+  "credit": "Petite Walk — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
   "theme": "living",
   "title": "Positive3",
   "artist": "PeriTune",
@@ -177,23 +482,49 @@ const tracks=[
   "credit": "Positive3 — PeriTune (Wikimedia Commons audio)",
   "license": "https://creativecommons.org/licenses/by/3.0/",
   "licenseName": "CC BY 3.0 (원곡 CC BY 4.0)"
+ },
+ {
+  "theme": "room",
+  "title": "RainDrop",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_RainDrop.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "RainDrop — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
  }
 ];
 const iconPaths={
- bell:'<path d="M7 13Q7 5 16 5Q25 5 25 13V20L29 25H3L7 20Z" fill="COLOR" stroke="#fff" stroke-width="1.4"/><path d="M13 26Q16 32 19 26" fill="COLOR" stroke="#fff"/><circle cx="16" cy="3" r="2" fill="#fff"/>',
- pencil:'<path d="M5 22L20 7L26 13L11 28L3 29Z" fill="COLOR" stroke="#fff" stroke-width="1.3"/><path d="M20 7L23 4Q25 2 27 4L29 6Q31 8 29 10L26 13Z" fill="#ffd2df" stroke="#fff"/><path d="M5 22L11 28L3 29Z" fill="#ffe1b0"/><path d="M3 29L4 25L7 28Z" fill="#465366"/>',
- gamepad:'<path d="M9 8H23Q27 8 29 14L31 23Q32 28 27 28L20 22H12L5 28Q0 28 1 23L3 14Q5 8 9 8Z" fill="COLOR" stroke="#fff" stroke-width="1.5"/><path d="M9 12V20M5 16H13" stroke="#1c2a3e" stroke-width="2.5" stroke-linecap="round"/><circle cx="23" cy="13" r="1.8" fill="#fff"/><circle cx="26" cy="17" r="1.8" fill="#fff"/>',
- meal:'<circle cx="16" cy="16" r="10" fill="COLOR" stroke="#fff" stroke-width="1.5"/><circle cx="16" cy="16" r="6" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M3 3V12M1 3V8Q1 11 3 11Q5 11 5 8V3M3 12V29M29 3Q25 5 25 12H29V29" stroke="#fff" fill="none" stroke-width="1.5" stroke-linecap="round"/>',
- house:'<path d="M4 15L16 4L28 15V28H4Z" fill="COLOR" stroke="#fff" stroke-width="1.4"/><path d="M1 16L16 2L31 16" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 28V19H20V28" fill="#fff3d9"/><path d="M7 17H11V21H7Z" fill="#fff"/>',
- cloud:'<path d="M7 25Q0 24 2 17Q3 11 9 12Q10 5 17 5Q24 5 25 13Q31 13 31 19Q31 25 25 25Z" fill="COLOR" stroke="#fff" stroke-width="1.5"/>',
- flower:'<g fill="#ffd5e3" stroke="#d5759b" stroke-width=".8"><path d="M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z"/><path d="M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z" transform="rotate(72 16 16)"/><path d="M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z" transform="rotate(144 16 16)"/><path d="M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z" transform="rotate(216 16 16)"/><path d="M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="3.1" fill="#f6cf87"/><circle cx="16" cy="16" r="1.2" fill="#a95a76"/>',
- book:'<path d="M3 6Q10 3 16 8Q22 3 29 6V25Q22 22 16 27Q10 22 3 25Z" fill="COLOR" stroke="#fff" stroke-width="1.5"/><path d="M16 8V27" stroke="#fff" stroke-width="1.5"/>',
- note:'<path d="M12 5V22C5 18 1 27 7 29C13 31 16 26 16 22V11L26 8V19C19 15 15 24 21 26C27 28 30 23 30 19V2Z" fill="COLOR" stroke="#fff"/>',
- sun:'<circle cx="16" cy="16" r="8" fill="COLOR" stroke="#fff"/><path d="M16 1V5M16 27V31M1 16H5M27 16H31M5 5L8 8M24 24L27 27M27 5L24 8M8 24L5 27" stroke="COLOR" stroke-width="2.5" stroke-linecap="round"/>',
- leaf:'<path d="M28 3Q32 23 15 27Q4 29 4 18Q4 7 28 3Z" fill="COLOR" stroke="#fff"/><path d="M5 28L23 9" stroke="#fff" stroke-width="1.5"/>',
- cup:'<path d="M4 9H23V21Q23 27 13 27Q4 27 4 21Z" fill="COLOR" stroke="#fff"/><path d="M23 11Q31 11 29 18Q28 21 23 21M1 29H27" fill="none" stroke="#fff" stroke-width="2"/>',
- moon:'<path d="M21 2A14 14 0 1 0 30 22A13 13 0 0 1 21 2Z" fill="COLOR" stroke="#fff"/>',
- star:'<path d="M16 2L20 11L30 12L23 19L25 29L16 24L7 29L9 19L2 12L12 11Z" fill="COLOR" stroke="#fff"/>'
+ "bell": "<path d=\"M7 13Q7 5 16 5Q25 5 25 13V20L29 25H3L7 20Z\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.4\"/><path d=\"M13 26Q16 32 19 26\" fill=\"COLOR\" stroke=\"#fff\"/><circle cx=\"16\" cy=\"3\" r=\"2\" fill=\"#fff\"/>",
+ "pencil": "<path d=\"M5 22L20 7L26 13L11 28L3 29Z\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.3\"/><path d=\"M20 7L23 4Q25 2 27 4L29 6Q31 8 29 10L26 13Z\" fill=\"#ffd2df\" stroke=\"#fff\"/><path d=\"M5 22L11 28L3 29Z\" fill=\"#ffe1b0\"/><path d=\"M3 29L4 25L7 28Z\" fill=\"#465366\"/>",
+ "gamepad": "<path d=\"M9 8H23Q27 8 29 14L31 23Q32 28 27 28L20 22H12L5 28Q0 28 1 23L3 14Q5 8 9 8Z\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M9 12V20M5 16H13\" stroke=\"#1c2a3e\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"23\" cy=\"13\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"26\" cy=\"17\" r=\"1.8\" fill=\"#fff\"/>",
+ "meal": "<circle cx=\"16\" cy=\"16\" r=\"10\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.5\"/><circle cx=\"16\" cy=\"16\" r=\"6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.2\"/><path d=\"M3 3V12M1 3V8Q1 11 3 11Q5 11 5 8V3M3 12V29M29 3Q25 5 25 12H29V29\" stroke=\"#fff\" fill=\"none\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>",
+ "house": "<path d=\"M4 15L16 4L28 15V28H4Z\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.4\"/><path d=\"M1 16L16 2L31 16\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M13 28V19H20V28\" fill=\"#fff3d9\"/><path d=\"M7 17H11V21H7Z\" fill=\"#fff\"/>",
+ "cloud": "<path d=\"M7 25Q0 24 2 17Q3 11 9 12Q10 5 17 5Q24 5 25 13Q31 13 31 19Q31 25 25 25Z\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.5\"/>",
+ "flower": "<g fill=\"#ffd5e3\" stroke=\"#d5759b\" stroke-width=\".8\"><path d=\"M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z\"/><path d=\"M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z\" transform=\"rotate(72 16 16)\"/><path d=\"M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z\" transform=\"rotate(144 16 16)\"/><path d=\"M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z\" transform=\"rotate(216 16 16)\"/><path d=\"M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z\" transform=\"rotate(288 16 16)\"/></g><circle cx=\"16\" cy=\"16\" r=\"3.1\" fill=\"#f6cf87\"/><circle cx=\"16\" cy=\"16\" r=\"1.2\" fill=\"#a95a76\"/>",
+ "book": "<path d=\"M3 6Q10 3 16 8Q22 3 29 6V25Q22 22 16 27Q10 22 3 25Z\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M16 8V27\" stroke=\"#fff\" stroke-width=\"1.5\"/>",
+ "note": "<path d=\"M12 5V22C5 18 1 27 7 29C13 31 16 26 16 22V11L26 8V19C19 15 15 24 21 26C27 28 30 23 30 19V2Z\" fill=\"COLOR\" stroke=\"#fff\"/>",
+ "sun": "<circle cx=\"16\" cy=\"16\" r=\"8\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M16 1V5M16 27V31M1 16H5M27 16H31M5 5L8 8M24 24L27 27M27 5L24 8M8 24L5 27\" stroke=\"COLOR\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>",
+ "leaf": "<path d=\"M28 3Q32 23 15 27Q4 29 4 18Q4 7 28 3Z\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M5 28L23 9\" stroke=\"#fff\" stroke-width=\"1.5\"/>",
+ "cup": "<path d=\"M4 9H23V21Q23 27 13 27Q4 27 4 21Z\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M23 11Q31 11 29 18Q28 21 23 21M1 29H27\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/>",
+ "moon": "<path d=\"M21 2A14 14 0 1 0 30 22A13 13 0 0 1 21 2Z\" fill=\"COLOR\" stroke=\"#fff\"/>",
+ "star": "<path d=\"M16 2L20 11L30 12L23 19L25 29L16 24L7 29L9 19L2 12L12 11Z\" fill=\"COLOR\" stroke=\"#fff\"/>",
+ "steps": "<path d=\"M3 26H11V19H19V12H28V5H31V29H3Z\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.4\"/>",
+ "spotlight": "<path d=\"M4 6L17 2L21 12L8 16Z\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M12 17L27 30H3Z\" fill=\"COLOR\" opacity=\".65\"/><path d=\"M12 17L27 30\" stroke=\"#fff\"/>",
+ "ball": "<circle cx=\"16\" cy=\"16\" r=\"13\" fill=\"#fff\" stroke=\"COLOR\" stroke-width=\"2\"/><path d=\"M16 9L22 13L20 20H12L10 13ZM16 9V3M22 13L28 10M20 20L25 26M12 20L7 26M10 13L4 10\" stroke=\"#3c5863\" fill=\"COLOR\" stroke-width=\"1.5\"/>",
+ "pen": "<path d=\"M4 27L8 18L24 2L30 8L14 24Z\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.3\"/><path d=\"M4 27L8 18L14 24Z\" fill=\"#eee5d2\"/>",
+ "clock": "<circle cx=\"16\" cy=\"16\" r=\"13\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M16 6V16L23 20\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>",
+ "sofa": "<path d=\"M5 15V9Q5 5 9 5H23Q27 5 27 9V15\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M3 13Q0 13 1 18L3 25H29L31 18Q32 13 29 13Q25 13 25 18H7Q7 13 3 13Z\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M6 25V29M26 25V29\" stroke=\"#fff\" stroke-width=\"2\"/>",
+ "snack": "<path d=\"M6 4H26L24 28H8Z\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M7 8H25M8 24H24\" stroke=\"#fff\"/><circle cx=\"16\" cy=\"16\" r=\"4\" fill=\"#fff\"/>",
+ "cross": "<rect x=\"3\" y=\"3\" width=\"26\" height=\"26\" rx=\"6\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M13 7H19V13H25V19H19V25H13V19H7V13H13Z\" fill=\"#fff\"/>",
+ "drop": "<path d=\"M16 2Q29 16 27 22Q25 30 16 30Q5 30 5 22Q5 16 16 2Z\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.5\"/>",
+ "bowl": "<path d=\"M2 13H30Q28 27 16 27Q4 27 2 13Z\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M10 5L20 13M15 3L25 13M10 29H22\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
+ "film": "<rect x=\"3\" y=\"7\" width=\"26\" height=\"20\" rx=\"3\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M3 13H29M7 7V13M14 7V13M21 7V13M7 21V27M14 21V27M21 21V27\" stroke=\"#fff\"/><path d=\"M13 14L21 18L13 22Z\" fill=\"#fff\"/>",
+ "mic": "<rect x=\"10\" y=\"2\" width=\"12\" height=\"19\" rx=\"6\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M6 15V17Q6 25 16 25Q26 25 26 17V15M16 25V30M10 30H22\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
+ "shirt": "<path d=\"M10 4L3 8L1 16L8 19L10 15V29H22V15L24 19L31 16L29 8L22 4Q16 10 10 4Z\" fill=\"COLOR\" stroke=\"#fff\" stroke-width=\"1.4\"/>",
+ "bag": "<path d=\"M5 10H27L29 29H3Z\" fill=\"COLOR\" stroke=\"#fff\"/><path d=\"M11 12V7Q11 2 16 2Q21 2 21 7V12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/>"
 };
 function thumb(t){return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'+iconPaths[t.symbol].replaceAll("COLOR",t.color)+'</svg>')+'")'}
 let stored={};try{stored=JSON.parse(localStorage.getItem("geumseong-ost-v1")||"{}")||{}}catch{}
