@@ -10,18 +10,25 @@ const themes={
  corridor:{place:"복도",cover:"corridor.webp",color:"#eed18a",symbol:"sun"},
  library:{place:"도서관",cover:"library.webp",color:"#c8ae90",symbol:"book"},
  club:{place:"동아리실",cover:"club-room.webp",color:"#bb9deb",symbol:"note"},
- cafeteria:{place:"급식실",cover:"cafeteria.webp",color:"#f3a76e",symbol:"sun"},
+ cafeteria:{place:"급식실",cover:"cafeteria.webp",color:"#f3a76e",symbol:"meal"},
  cafe:{place:"카페",cover:"cafe.webp",color:"#c99f85",symbol:"cup"},
  park:{place:"공원",cover:"park.webp",color:"#9dcc9d",symbol:"leaf"},
  pc:{place:"PC방",cover:"pc-room.webp",color:"#75c9ed",symbol:"star"},
  room:{place:"개인 방",cover:"bedroom.webp",color:"#aba5e5",symbol:"moon"},
- rooftop:{place:"옥상",cover:"rooftop.webp",color:"#f4ab91",symbol:"sun"},
- living:{place:"아파트 거실",cover:"living-room.webp",color:"#e1c48a",symbol:"star"}
+ rooftop:{place:"옥상",cover:"rooftop.webp",color:"#f4ab91",symbol:"cloud"},
+ living:{place:"아파트 거실",cover:"living-room.webp",color:"#e1c48a",symbol:"house"}
 };
 const tracks=[
- {theme:"main",title:"Wholesome",artist:"Kevin MacLeod",sources:["https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3","https://upload.wikimedia.org/wikipedia/commons/f/f2/Wholesome_by_Kevin_MacLeod.ogg"],source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900022",credit:"Wholesome — Kevin MacLeod (incompetech.com)",license:"https://creativecommons.org/licenses/by/4.0/",licenseName:"CC BY 4.0"}
+ {theme:"main",title:"Wholesome",artist:"Kevin MacLeod",sources:["https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3","https://upload.wikimedia.org/wikipedia/commons/f/f2/Wholesome_by_Kevin_MacLeod.ogg"],source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900022",credit:"Wholesome — Kevin MacLeod (incompetech.com)",license:"https://creativecommons.org/licenses/by/4.0/",licenseName:"CC BY 4.0"},
+ {"theme":"cafeteria","title":"Mealtime Rag","artist":"PeriTune","sources":["https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a8/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E3%83%A9%E3%82%B0%E3%82%BF%E3%82%A4%E3%83%A0%E3%80%8CMealtime_Rag%E3%80%8D.opus/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E3%83%A9%E3%82%B0%E3%82%BF%E3%82%A4%E3%83%A0%E3%80%8CMealtime_Rag%E3%80%8D.opus.mp3"],"source":"https://commons.wikimedia.org/wiki/File:%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E3%83%A9%E3%82%B0%E3%82%BF%E3%82%A4%E3%83%A0%E3%80%8CMealtime_Rag%E3%80%8D.opus","credit":"Mealtime Rag — PeriTune (Wikimedia Commons audio)","license":"https://creativecommons.org/licenses/by/3.0/","licenseName":"CC BY 3.0 (원곡 CC BY 4.0)"},
+ {"theme":"park","title":"Petite Walk","artist":"PeriTune","sources":["https://peritune.com/music/Peritune_Petite_Walk.mp3"],"source":"https://peritune.com/petite_walk/","credit":"Petite Walk — PeriTune (peritune.com)","license":"https://creativecommons.org/licenses/by/4.0/","licenseName":"CC BY 4.0"},
+ {"theme":"living","title":"Positive3","artist":"PeriTune","sources":["https://upload.wikimedia.org/wikipedia/commons/d/d0/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E6%97%A5%E5%B8%B8BGM%E3%80%8CPositive3%E3%80%8D.opus"],"source":"https://commons.wikimedia.org/wiki/File:%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E6%97%A5%E5%B8%B8BGM%E3%80%8CPositive3%E3%80%8D.opus","credit":"Positive3 — PeriTune (Wikimedia Commons audio)","license":"https://creativecommons.org/licenses/by/3.0/","licenseName":"CC BY 3.0 (원곡 CC BY 4.0)"},
+ {"theme":"rooftop","title":"Recollection","artist":"PeriTune","sources":["https://peritune.com/music/PerituneMaterial_Recollection.mp3"],"source":"https://peritune.com/recollection/","credit":"Recollection — PeriTune (peritune.com)","license":"https://creativecommons.org/licenses/by/4.0/","licenseName":"CC BY 4.0"}
 ];
 const iconPaths={
+ meal:'<circle cx="16" cy="16" r="10" fill="COLOR" stroke="#fff" stroke-width="1.5"/><circle cx="16" cy="16" r="6" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M3 3V12M1 3V8Q1 11 3 11Q5 11 5 8V3M3 12V29M29 3Q25 5 25 12H29V29" stroke="#fff" fill="none" stroke-width="1.5" stroke-linecap="round"/>',
+ house:'<path d="M4 15L16 4L28 15V28H4Z" fill="COLOR" stroke="#fff" stroke-width="1.4"/><path d="M1 16L16 2L31 16" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 28V19H20V28" fill="#fff3d9"/><path d="M7 17H11V21H7Z" fill="#fff"/>',
+ cloud:'<path d="M7 25Q0 24 2 17Q3 11 9 12Q10 5 17 5Q24 5 25 13Q31 13 31 19Q31 25 25 25Z" fill="COLOR" stroke="#fff" stroke-width="1.5"/>',
  flower:'<g fill="#ffd5e3" stroke="#d5759b" stroke-width=".8"><path d="M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z"/><path d="M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z" transform="rotate(72 16 16)"/><path d="M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z" transform="rotate(144 16 16)"/><path d="M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z" transform="rotate(216 16 16)"/><path d="M16 14C8 9 11 1 16 5C21 1 24 9 16 14Z" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="3.1" fill="#f6cf87"/><circle cx="16" cy="16" r="1.2" fill="#a95a76"/>',
  book:'<path d="M3 6Q10 3 16 8Q22 3 29 6V25Q22 22 16 27Q10 22 3 25Z" fill="COLOR" stroke="#fff" stroke-width="1.5"/><path d="M16 8V27" stroke="#fff" stroke-width="1.5"/>',
  note:'<path d="M12 5V22C5 18 1 27 7 29C13 31 16 26 16 22V11L26 8V19C19 15 15 24 21 26C27 28 30 23 30 19V2Z" fill="COLOR" stroke="#fff"/>',
@@ -33,8 +40,8 @@ const iconPaths={
 };
 function thumb(t){return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'+iconPaths[t.symbol].replaceAll("COLOR",t.color)+'</svg>')+'")'}
 let stored={};try{stored=JSON.parse(localStorage.getItem("geumseong-ost-v1")||"{}")||{}}catch{}
-let index=Math.max(0,Math.min(tracks.length-1,Number.isInteger(stored.index)?stored.index:0)),repeat=stored.repeat!==false,sourceIndex=0,wantsPlay=false;
-const persist=()=>{try{localStorage.setItem("geumseong-ost-v1",JSON.stringify({index,repeat,volume:audio.volume,muted:audio.muted}))}catch{}};
+let index=Math.max(0,Math.min(tracks.length-1,Number.isInteger(stored.index)?stored.index:0)),repeat=stored.repeat!==false,sourceIndex=0,wantsPlay=false,lastVolume=typeof stored.lastVolume==="number"&&stored.lastVolume>0&&stored.lastVolume<=1?stored.lastVolume:typeof stored.volume==="number"&&stored.volume>0&&stored.volume<=1?stored.volume:.3;
+const persist=()=>{try{localStorage.setItem("geumseong-ost-v1",JSON.stringify({index,repeat,volume:audio.volume,muted:audio.muted,lastVolume}))}catch{}};
 const format=t=>Number.isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
 const setFill=(el,n)=>{const p=Math.min(100,Math.max(0,n));el.style.setProperty("--fill",p+"%");if(el===seek)el.style.setProperty("--seek-offset",(16*(1-2*p/100))+"px")};
 function status(t=""){const e=$("ostStatus");e.textContent=t;e.hidden=!t}
@@ -43,7 +50,7 @@ function load(i,play=false){wantsPlay=false;audio.pause();index=i;sourceIndex=0;
 function start(){wantsPlay=true;status();if(audio.ended)audio.currentTime=0;audio.play().catch(e=>{if(e.name!=="AbortError"&&wantsPlay&&sourceIndex>=tracks[index].sources.length-1){wantsPlay=false;status("음원을 재생할 수 없습니다. 다시 재생해 주세요.")}})}
 function playbackUI(){const playing=!audio.paused&&!audio.ended;root.dataset.playing=String(playing);$("ostPlay").textContent=playing?"Ⅱ":"▶";$("ostPlay").setAttribute("aria-label",playing?"일시정지":"재생")}
 function progress(){const d=audio.duration,valid=Number.isFinite(d)&&d>0;seek.disabled=!valid;const p=valid?audio.currentTime/d:0;seek.value=Math.round(p*1000);setFill(seek,p*100);$("ostElapsed").textContent=format(audio.currentTime);$("ostDuration").textContent=format(d);seek.setAttribute("aria-valuetext",format(audio.currentTime)+" / "+format(d))}
-function updateVolume(){volume.value=Math.round(audio.volume*100);setFill(volume,audio.muted?0:Number(volume.value));$("ostVolumeText").textContent=audio.muted?"0%":volume.value+"%";$("ostMute").setAttribute("aria-pressed",String(audio.muted));$("ostMute").textContent=audio.muted?"소리 켜기":"음소거";persist()}
+function updateVolume(){const silent=audio.muted||audio.volume===0;const actual=silent?0:Math.round(audio.volume*100);volume.value=actual;setFill(volume,actual);$("ostVolumeText").textContent=actual+"%";volume.setAttribute("aria-valuetext",actual+"%");$("ostMute").setAttribute("aria-pressed",String(silent));$("ostMute").textContent=silent?"소리 켜기":"음소거";if(!silent)lastVolume=audio.volume;persist()}
 audio.volume=typeof stored.volume==="number"&&Number.isFinite(stored.volume)?Math.max(0,Math.min(1,stored.volume)):.3;audio.muted=stored.muted===true;audio.loop=repeat;
 $("ostRepeat").setAttribute("aria-pressed",String(repeat));
 $("ostOpen").addEventListener("click",()=>{panel.hidden=!panel.hidden;$("ostOpen").setAttribute("aria-expanded",String(!panel.hidden))});
@@ -52,8 +59,8 @@ $("ostPlay").addEventListener("click",()=>{if(audio.paused||audio.ended)start();
 $("ostPrev").addEventListener("click",()=>load((index+tracks.length-1)%tracks.length,!audio.paused||wantsPlay));
 $("ostNext").addEventListener("click",()=>load((index+1)%tracks.length,!audio.paused||wantsPlay));
 $("ostRepeat").addEventListener("click",()=>{repeat=!repeat;audio.loop=repeat;$("ostRepeat").setAttribute("aria-pressed",String(repeat));persist()});
-$("ostMute").addEventListener("click",()=>{audio.muted=!audio.muted;updateVolume()});
-volume.addEventListener("input",()=>{audio.muted=false;audio.volume=Number(volume.value)/100;updateVolume()});
+$("ostMute").addEventListener("click",()=>{if(audio.muted||audio.volume===0){audio.volume=lastVolume;audio.muted=false}else{lastVolume=audio.volume;audio.muted=true}updateVolume()});
+volume.addEventListener("input",()=>{const v=Number(volume.value)/100;audio.volume=v;audio.muted=v===0;if(v>0)lastVolume=v;updateVolume()});
 seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration)&&audio.duration>0){audio.currentTime=Number(seek.value)/1000*audio.duration;progress()}});
 ["timeupdate","loadedmetadata","durationchange","seeked"].forEach(e=>audio.addEventListener(e,progress));
 ["play","pause","ended","playing"].forEach(e=>audio.addEventListener(e,playbackUI));

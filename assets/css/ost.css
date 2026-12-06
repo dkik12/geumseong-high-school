@@ -38,3 +38,6 @@
 .ost-art{height:auto;aspect-ratio:16/9}
 .ost-art img{object-fit:cover}
 .ost-volume{border-top:1px solid #ffffff15;padding-top:10px}
+
+/* Keep full-width seek; shorten only volume. */
+.ost-volume .ost-volume-range{flex:0 1 62%;width:62%;max-width:200px}.ost-volume{justify-content:center;gap:10px}.ost-volume output{min-width:36px}.ost-track span{min-width:0}
