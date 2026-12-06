@@ -41,3 +41,5 @@
 
 /* Keep full-width seek; shorten only volume. */
 .ost-volume .ost-volume-range{flex:0 1 62%;width:62%;max-width:200px}.ost-volume{justify-content:center;gap:10px}.ost-volume output{min-width:36px}.ost-track span{min-width:0}
+
+.ost-head-actions{display:flex;gap:6px;align-items:center}.ost-head-actions #ostEnabled{font-size:11px;white-space:nowrap;padding:7px}.ost-head-actions #ostEnabled[aria-pressed="true"]{color:var(--ost-accent);border-color:var(--ost-accent)}.ost-progress{width:100%}

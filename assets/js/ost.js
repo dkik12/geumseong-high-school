@@ -5,27 +5,184 @@ const $=id=>document.getElementById(id);
 const audio=$("ostAudio"),seek=$("ostSeek"),volume=$("ostVolume"),panel=$("ostPanel");
 const themes={
  main:{place:"메인 테마",cover:"playground.webp",color:"#eb9db7",symbol:"flower"},
- gate:{place:"학교 정문",cover:"gate.webp",color:"#f0ba8d",symbol:"flower"},
- classroom:{place:"교실",cover:"classroom.webp",color:"#8fc8ee",symbol:"book"},
+ gate:{place:"학교 정문",cover:"gate.webp",color:"#f0ba8d",symbol:"bell"},
+ classroom:{place:"교실",cover:"classroom.webp",color:"#8fc8ee",symbol:"pencil"},
  corridor:{place:"복도",cover:"corridor.webp",color:"#eed18a",symbol:"sun"},
  library:{place:"도서관",cover:"library.webp",color:"#c8ae90",symbol:"book"},
  club:{place:"동아리실",cover:"club-room.webp",color:"#bb9deb",symbol:"note"},
  cafeteria:{place:"급식실",cover:"cafeteria.webp",color:"#f3a76e",symbol:"meal"},
  cafe:{place:"카페",cover:"cafe.webp",color:"#c99f85",symbol:"cup"},
  park:{place:"공원",cover:"park.webp",color:"#9dcc9d",symbol:"leaf"},
- pc:{place:"PC방",cover:"pc-room.webp",color:"#75c9ed",symbol:"star"},
+ pc:{place:"PC방",cover:"pc-room.webp",color:"#75c9ed",symbol:"gamepad"},
  room:{place:"개인 방",cover:"bedroom.webp",color:"#aba5e5",symbol:"moon"},
  rooftop:{place:"옥상",cover:"rooftop.webp",color:"#f4ab91",symbol:"cloud"},
  living:{place:"아파트 거실",cover:"living-room.webp",color:"#e1c48a",symbol:"house"}
 };
 const tracks=[
- {theme:"main",title:"Wholesome",artist:"Kevin MacLeod",sources:["https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3","https://upload.wikimedia.org/wikipedia/commons/f/f2/Wholesome_by_Kevin_MacLeod.ogg"],source:"https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900022",credit:"Wholesome — Kevin MacLeod (incompetech.com)",license:"https://creativecommons.org/licenses/by/4.0/",licenseName:"CC BY 4.0"},
- {"theme":"cafeteria","title":"Mealtime Rag","artist":"PeriTune","sources":["https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a8/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E3%83%A9%E3%82%B0%E3%82%BF%E3%82%A4%E3%83%A0%E3%80%8CMealtime_Rag%E3%80%8D.opus/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E3%83%A9%E3%82%B0%E3%82%BF%E3%82%A4%E3%83%A0%E3%80%8CMealtime_Rag%E3%80%8D.opus.mp3"],"source":"https://commons.wikimedia.org/wiki/File:%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E3%83%A9%E3%82%B0%E3%82%BF%E3%82%A4%E3%83%A0%E3%80%8CMealtime_Rag%E3%80%8D.opus","credit":"Mealtime Rag — PeriTune (Wikimedia Commons audio)","license":"https://creativecommons.org/licenses/by/3.0/","licenseName":"CC BY 3.0 (원곡 CC BY 4.0)"},
- {"theme":"park","title":"Petite Walk","artist":"PeriTune","sources":["https://peritune.com/music/Peritune_Petite_Walk.mp3"],"source":"https://peritune.com/petite_walk/","credit":"Petite Walk — PeriTune (peritune.com)","license":"https://creativecommons.org/licenses/by/4.0/","licenseName":"CC BY 4.0"},
- {"theme":"living","title":"Positive3","artist":"PeriTune","sources":["https://upload.wikimedia.org/wikipedia/commons/d/d0/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E6%97%A5%E5%B8%B8BGM%E3%80%8CPositive3%E3%80%8D.opus"],"source":"https://commons.wikimedia.org/wiki/File:%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E6%97%A5%E5%B8%B8BGM%E3%80%8CPositive3%E3%80%8D.opus","credit":"Positive3 — PeriTune (Wikimedia Commons audio)","license":"https://creativecommons.org/licenses/by/3.0/","licenseName":"CC BY 3.0 (원곡 CC BY 4.0)"},
- {"theme":"rooftop","title":"Recollection","artist":"PeriTune","sources":["https://peritune.com/music/PerituneMaterial_Recollection.mp3"],"source":"https://peritune.com/recollection/","credit":"Recollection — PeriTune (peritune.com)","license":"https://creativecommons.org/licenses/by/4.0/","licenseName":"CC BY 4.0"}
+ {
+  "theme": "main",
+  "title": "Wholesome",
+  "artist": "Kevin MacLeod",
+  "sources": [
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wholesome.mp3",
+   "https://upload.wikimedia.org/wikipedia/commons/f/f2/Wholesome_by_Kevin_MacLeod.ogg"
+  ],
+  "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900022",
+  "credit": "Wholesome — Kevin MacLeod (incompetech.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "gate",
+  "title": "Radiant Sunshine",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/Peritune_Radiant_Sunshine.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "Radiant Sunshine — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "classroom",
+  "title": "Afternoon Garden",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_Afternoon_Garden.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "Afternoon Garden — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "corridor",
+  "title": "Laid Back3",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_Laid_Back3.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "Laid Back3 — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "library",
+  "title": "Memories6 (Piano)",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_Memories6_Piano.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "Memories6 (Piano) — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "club",
+  "title": "Breeze4",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_Breeze4.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "Breeze4 — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "cafeteria",
+  "title": "Mealtime Rag",
+  "artist": "PeriTune",
+  "sources": [
+   "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a8/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E3%83%A9%E3%82%B0%E3%82%BF%E3%82%A4%E3%83%A0%E3%80%8CMealtime_Rag%E3%80%8D.opus/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E3%83%A9%E3%82%B0%E3%82%BF%E3%82%A4%E3%83%A0%E3%80%8CMealtime_Rag%E3%80%8D.opus.mp3",
+   "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E3%83%A9%E3%82%B0%E3%82%BF%E3%82%A4%E3%83%A0%E3%80%8CMealtime_Rag%E3%80%8D.opus"
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E3%83%A9%E3%82%B0%E3%82%BF%E3%82%A4%E3%83%A0%E3%80%8CMealtime_Rag%E3%80%8D.opus",
+  "credit": "Mealtime Rag — PeriTune (Wikimedia Commons audio)",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "licenseName": "CC BY 3.0 (원곡 CC BY 4.0)"
+ },
+ {
+  "theme": "cafe",
+  "title": "Teatime",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_Teatime.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "Teatime — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "park",
+  "title": "Petite Walk",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/Peritune_Petite_Walk.mp3"
+  ],
+  "source": "https://peritune.com/petite_walk/",
+  "credit": "Petite Walk — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "pc",
+  "title": "Laid Back3 (Retro)",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_Laid_Back3_Retro.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "Laid Back3 (Retro) — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "room",
+  "title": "RainDrop",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_RainDrop.mp3"
+  ],
+  "source": "https://peritune.com/freematerial_list/",
+  "credit": "RainDrop — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "rooftop",
+  "title": "Recollection",
+  "artist": "PeriTune",
+  "sources": [
+   "https://peritune.com/music/PerituneMaterial_Recollection.mp3"
+  ],
+  "source": "https://peritune.com/recollection/",
+  "credit": "Recollection — PeriTune (peritune.com)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseName": "CC BY 4.0"
+ },
+ {
+  "theme": "living",
+  "title": "Positive3",
+  "artist": "PeriTune",
+  "sources": [
+   "https://upload.wikimedia.org/wikipedia/commons/d/d0/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E6%97%A5%E5%B8%B8BGM%E3%80%8CPositive3%E3%80%8D.opus",
+   "https://commons.wikimedia.org/wiki/Special:FilePath/%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E6%97%A5%E5%B8%B8BGM%E3%80%8CPositive3%E3%80%8D.opus"
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:%E3%80%90%E7%84%A1%E6%96%99%E3%83%95%E3%83%AA%E3%83%BCBGM%E3%80%91%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E3%81%A8%E3%81%97%E3%81%9F%E6%97%A5%E5%B8%B8BGM%E3%80%8CPositive3%E3%80%8D.opus",
+  "credit": "Positive3 — PeriTune (Wikimedia Commons audio)",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "licenseName": "CC BY 3.0 (원곡 CC BY 4.0)"
+ }
 ];
 const iconPaths={
+ bell:'<path d="M7 13Q7 5 16 5Q25 5 25 13V20L29 25H3L7 20Z" fill="COLOR" stroke="#fff" stroke-width="1.4"/><path d="M13 26Q16 32 19 26" fill="COLOR" stroke="#fff"/><circle cx="16" cy="3" r="2" fill="#fff"/>',
+ pencil:'<path d="M5 22L20 7L26 13L11 28L3 29Z" fill="COLOR" stroke="#fff" stroke-width="1.3"/><path d="M20 7L23 4Q25 2 27 4L29 6Q31 8 29 10L26 13Z" fill="#ffd2df" stroke="#fff"/><path d="M5 22L11 28L3 29Z" fill="#ffe1b0"/><path d="M3 29L4 25L7 28Z" fill="#465366"/>',
+ gamepad:'<path d="M9 8H23Q27 8 29 14L31 23Q32 28 27 28L20 22H12L5 28Q0 28 1 23L3 14Q5 8 9 8Z" fill="COLOR" stroke="#fff" stroke-width="1.5"/><path d="M9 12V20M5 16H13" stroke="#1c2a3e" stroke-width="2.5" stroke-linecap="round"/><circle cx="23" cy="13" r="1.8" fill="#fff"/><circle cx="26" cy="17" r="1.8" fill="#fff"/>',
  meal:'<circle cx="16" cy="16" r="10" fill="COLOR" stroke="#fff" stroke-width="1.5"/><circle cx="16" cy="16" r="6" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M3 3V12M1 3V8Q1 11 3 11Q5 11 5 8V3M3 12V29M29 3Q25 5 25 12H29V29" stroke="#fff" fill="none" stroke-width="1.5" stroke-linecap="round"/>',
  house:'<path d="M4 15L16 4L28 15V28H4Z" fill="COLOR" stroke="#fff" stroke-width="1.4"/><path d="M1 16L16 2L31 16" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 28V19H20V28" fill="#fff3d9"/><path d="M7 17H11V21H7Z" fill="#fff"/>',
  cloud:'<path d="M7 25Q0 24 2 17Q3 11 9 12Q10 5 17 5Q24 5 25 13Q31 13 31 19Q31 25 25 25Z" fill="COLOR" stroke="#fff" stroke-width="1.5"/>',
@@ -40,31 +197,33 @@ const iconPaths={
 };
 function thumb(t){return 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'+iconPaths[t.symbol].replaceAll("COLOR",t.color)+'</svg>')+'")'}
 let stored={};try{stored=JSON.parse(localStorage.getItem("geumseong-ost-v1")||"{}")||{}}catch{}
-let index=Math.max(0,Math.min(tracks.length-1,Number.isInteger(stored.index)?stored.index:0)),repeat=stored.repeat!==false,sourceIndex=0,wantsPlay=false,lastVolume=typeof stored.lastVolume==="number"&&stored.lastVolume>0&&stored.lastVolume<=1?stored.lastVolume:typeof stored.volume==="number"&&stored.volume>0&&stored.volume<=1?stored.volume:.3;
-const persist=()=>{try{localStorage.setItem("geumseong-ost-v1",JSON.stringify({index,repeat,volume:audio.volume,muted:audio.muted,lastVolume}))}catch{}};
+let index=0,repeat=stored.repeat!==false,sourceIndex=0,wantsPlay=false,enabled=stored.enabled!==false,awaitGesture=false,playAttempt=0,lastVolume=typeof stored.lastVolume==="number"&&stored.lastVolume>0&&stored.lastVolume<=1?stored.lastVolume:typeof stored.volume==="number"&&stored.volume>0&&stored.volume<=1?stored.volume:.3;
+const persist=()=>{try{localStorage.setItem("geumseong-ost-v1",JSON.stringify({index,repeat,volume:audio.volume,muted:audio.muted,lastVolume,enabled}))}catch{}};
 const format=t=>Number.isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
 const setFill=(el,n)=>{const p=Math.min(100,Math.max(0,n));el.style.setProperty("--fill",p+"%");if(el===seek)el.style.setProperty("--seek-offset",(16*(1-2*p/100))+"px")};
 function status(t=""){const e=$("ostStatus");e.textContent=t;e.hidden=!t}
-function renderTracks(){const list=$("ostTracks");list.replaceChildren();tracks.forEach((track,i)=>{const theme=themes[track.theme],b=document.createElement("button");b.type="button";b.className="ost-track";b.setAttribute("aria-pressed",String(i===index));const img=document.createElement("img");img.src="./assets/images/facilities/"+theme.cover;img.alt="";img.loading="lazy";const label=document.createElement("span");label.textContent=theme.place;const small=document.createElement("small");small.textContent=track.title;label.append(small);b.append(img,label);b.addEventListener("click",()=>{if(i!==index)load(i,!audio.paused||wantsPlay)});list.append(b)})}
-function load(i,play=false){wantsPlay=false;audio.pause();index=i;sourceIndex=0;const t=tracks[index],theme=themes[t.theme];root.style.setProperty("--ost-accent",theme.color);root.style.setProperty("--ost-thumb",thumb(theme));$("ostCover").src="./assets/images/facilities/"+theme.cover;$("ostCover").alt=theme.place;$("ostPlace").textContent=theme.place;$("ostTitle").textContent=t.title;$("ostArtist").textContent=t.artist;$("ostSource").href=t.source;$("ostSource").textContent=t.credit;$("ostLicense").href=t.license;$("ostLicense").textContent=t.licenseName;seek.value=0;seek.disabled=true;setFill(seek,0);$("ostElapsed").textContent="0:00";$("ostDuration").textContent="0:00";status();audio.src=t.sources[0];audio.load();renderTracks();$("ostPrev").disabled=tracks.length<2;$("ostNext").disabled=tracks.length<2;persist();if(play)start()}
-function start(){wantsPlay=true;status();if(audio.ended)audio.currentTime=0;audio.play().catch(e=>{if(e.name!=="AbortError"&&wantsPlay&&sourceIndex>=tracks[index].sources.length-1){wantsPlay=false;status("음원을 재생할 수 없습니다. 다시 재생해 주세요.")}})}
-function playbackUI(){const playing=!audio.paused&&!audio.ended;root.dataset.playing=String(playing);$("ostPlay").textContent=playing?"Ⅱ":"▶";$("ostPlay").setAttribute("aria-label",playing?"일시정지":"재생")}
+function renderTracks(){const list=$("ostTracks");list.replaceChildren();tracks.forEach((track,i)=>{const theme=themes[track.theme],b=document.createElement("button");b.type="button";b.className="ost-track";b.setAttribute("aria-pressed",String(i===index));const img=document.createElement("img");img.src="./assets/images/facilities/"+theme.cover;img.alt="";img.loading="lazy";const label=document.createElement("span");label.textContent=theme.place;const small=document.createElement("small");small.textContent=track.title;label.append(small);b.append(img,label);b.addEventListener("click",()=>{if(i!==index)load(i,enabled);else if(enabled&&audio.paused)start()});list.append(b)})}
+function load(i,play=false){playAttempt++;awaitGesture=false;wantsPlay=false;audio.pause();index=i;sourceIndex=0;const t=tracks[index],theme=themes[t.theme];root.style.setProperty("--ost-accent",theme.color);root.style.setProperty("--ost-thumb",thumb(theme));$("ostCover").src="./assets/images/facilities/"+theme.cover;$("ostCover").alt=theme.place;$("ostPlace").textContent=theme.place;$("ostTitle").textContent=t.title;$("ostArtist").textContent=t.artist;$("ostSource").href=t.source;$("ostSource").textContent=t.credit;$("ostLicense").href=t.license;$("ostLicense").textContent=t.licenseName;seek.value=0;seek.disabled=true;setFill(seek,0);$("ostElapsed").textContent="0:00";$("ostDuration").textContent="0:00";status();audio.src=t.sources[0];audio.load();renderTracks();$("ostPrev").disabled=tracks.length<2;$("ostNext").disabled=tracks.length<2;persist();if(play)start()}
+function start(){if(!enabled)return;const attempt=++playAttempt;wantsPlay=true;awaitGesture=false;status();if(audio.ended)audio.currentTime=0;audio.play().then(()=>{if(attempt!==playAttempt)return;awaitGesture=false;status();playbackUI()}).catch(e=>{if(attempt!==playAttempt||!enabled||e.name==="AbortError")return;if(e.name==="NotAllowedError"){awaitGesture=true;wantsPlay=false;status("브라우저가 자동재생을 차단했습니다. 화면을 한 번 클릭하거나 재생 버튼을 눌러 주세요.");playbackUI();return}if(sourceIndex>=tracks[index].sources.length-1){wantsPlay=false;status("음원을 재생할 수 없습니다. 다시 재생해 주세요.");playbackUI()}})}
+function playbackUI(){const playing=!audio.paused&&!audio.ended;root.dataset.playing=String(playing);$("ostPlay").textContent=playing?"Ⅱ":"▶";$("ostPlay").setAttribute("aria-label",playing?"일시정지":"재생");$("ostEnabled").textContent=enabled?"음악 ON":"음악 OFF";$("ostEnabled").setAttribute("aria-pressed",String(enabled));$("ostLaunchText").textContent=awaitGesture&&enabled?"OST 재생하기":"금성고 OST"}
 function progress(){const d=audio.duration,valid=Number.isFinite(d)&&d>0;seek.disabled=!valid;const p=valid?audio.currentTime/d:0;seek.value=Math.round(p*1000);setFill(seek,p*100);$("ostElapsed").textContent=format(audio.currentTime);$("ostDuration").textContent=format(d);seek.setAttribute("aria-valuetext",format(audio.currentTime)+" / "+format(d))}
 function updateVolume(){const silent=audio.muted||audio.volume===0;const actual=silent?0:Math.round(audio.volume*100);volume.value=actual;setFill(volume,actual);$("ostVolumeText").textContent=actual+"%";volume.setAttribute("aria-valuetext",actual+"%");$("ostMute").setAttribute("aria-pressed",String(silent));$("ostMute").textContent=silent?"소리 켜기":"음소거";if(!silent)lastVolume=audio.volume;persist()}
 audio.volume=typeof stored.volume==="number"&&Number.isFinite(stored.volume)?Math.max(0,Math.min(1,stored.volume)):.3;audio.muted=stored.muted===true;audio.loop=repeat;
 $("ostRepeat").setAttribute("aria-pressed",String(repeat));
-$("ostOpen").addEventListener("click",()=>{panel.hidden=!panel.hidden;$("ostOpen").setAttribute("aria-expanded",String(!panel.hidden))});
+$("ostOpen").addEventListener("click",()=>{panel.hidden=!panel.hidden;$("ostOpen").setAttribute("aria-expanded",String(!panel.hidden));if(awaitGesture&&enabled)start()});
 $("ostClose").addEventListener("click",()=>{panel.hidden=true;$("ostOpen").setAttribute("aria-expanded","false");$("ostOpen").focus()});
-$("ostPlay").addEventListener("click",()=>{if(audio.paused||audio.ended)start();else{wantsPlay=false;audio.pause()}});
-$("ostPrev").addEventListener("click",()=>load((index+tracks.length-1)%tracks.length,!audio.paused||wantsPlay));
-$("ostNext").addEventListener("click",()=>load((index+1)%tracks.length,!audio.paused||wantsPlay));
+$("ostPlay").addEventListener("click",()=>{if(audio.paused||audio.ended){enabled=true;persist();start()}else{enabled=false;awaitGesture=false;wantsPlay=false;playAttempt++;audio.pause();persist();status();playbackUI()}});
+$("ostEnabled").addEventListener("click",()=>{enabled=!enabled;persist();if(enabled)start();else{awaitGesture=false;wantsPlay=false;playAttempt++;audio.pause();status();playbackUI()}});
+function resumeAfterGesture(e){if(!e.isTrusted||!awaitGesture||!enabled||root.contains(e.target))return;start()}document.addEventListener("click",resumeAfterGesture);
+$("ostPrev").addEventListener("click",()=>load((index+tracks.length-1)%tracks.length,enabled));
+$("ostNext").addEventListener("click",()=>load((index+1)%tracks.length,enabled));
 $("ostRepeat").addEventListener("click",()=>{repeat=!repeat;audio.loop=repeat;$("ostRepeat").setAttribute("aria-pressed",String(repeat));persist()});
 $("ostMute").addEventListener("click",()=>{if(audio.muted||audio.volume===0){audio.volume=lastVolume;audio.muted=false}else{lastVolume=audio.volume;audio.muted=true}updateVolume()});
 volume.addEventListener("input",()=>{const v=Number(volume.value)/100;audio.volume=v;audio.muted=v===0;if(v>0)lastVolume=v;updateVolume()});
 seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration)&&audio.duration>0){audio.currentTime=Number(seek.value)/1000*audio.duration;progress()}});
 ["timeupdate","loadedmetadata","durationchange","seeked"].forEach(e=>audio.addEventListener(e,progress));
 ["play","pause","ended","playing"].forEach(e=>audio.addEventListener(e,playbackUI));
-audio.addEventListener("ended",()=>{if(!repeat&&tracks.length>1){load((index+1)%tracks.length,true)}else if(!repeat){wantsPlay=false;playbackUI()}});
+audio.addEventListener("ended",()=>{if(!repeat&&tracks.length>1&&enabled){load((index+1)%tracks.length,true)}else if(!repeat){wantsPlay=false;playbackUI()}});
 audio.addEventListener("error",()=>{if(sourceIndex+1<tracks[index].sources.length){audio.src=tracks[index].sources[++sourceIndex];audio.load();if(wantsPlay)start()}else{wantsPlay=false;status("음원 연결을 확인해 주세요.");playbackUI()}});
-load(index,false);updateVolume();playbackUI();
+load(0,false);updateVolume();playbackUI();if(enabled)start();
 })();
