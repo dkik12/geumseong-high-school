@@ -183,13 +183,13 @@ const tracks=[
  },
  {
   "theme": "gate",
-  "title": "Radiant Sunshine",
+  "title": "Winds Embrace",
   "artist": "PeriTune",
   "sources": [
-   "https://peritune.com/music/Peritune_Radiant_Sunshine.mp3"
+   "https://peritune.com/music/Peritune_Winds_Embrace.mp3"
   ],
-  "source": "https://peritune.com/freematerial_list/",
-  "credit": "Radiant Sunshine — PeriTune (peritune.com)",
+  "source": "https://peritune.com/blog/2024/12/03/winds_embrace/",
+  "credit": "Winds Embrace — PeriTune (peritune.com)",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "licenseName": "CC BY 4.0"
  },
@@ -316,13 +316,14 @@ const tracks=[
  },
  {
   "theme": "principal",
-  "title": "Comfortable Mystery 2",
+  "title": "Gymnopedie No. 1",
   "artist": "Kevin MacLeod",
   "sources": [
-   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comfortable%20Mystery%202.mp3"
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3",
+   "https://commons.wikimedia.org/wiki/Special:FilePath/Gymnopedie_No._1_(ISRC_USUAN1100787).mp3"
   ],
-  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Comfortable%20Mystery%202",
-  "credit": "Comfortable Mystery 2 — Kevin MacLeod (incompetech.com)",
+  "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100787",
+  "credit": "Gymnopedie No. 1 — Erik Satie; Kevin MacLeod (incompetech.com)",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "licenseName": "CC BY 4.0"
  },
@@ -352,13 +353,14 @@ const tracks=[
  },
  {
   "theme": "nurse",
-  "title": "Comfortable Mystery",
+  "title": "Meditation Impromptu 01",
   "artist": "Kevin MacLeod",
   "sources": [
-   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comfortable%20Mystery.mp3"
+   "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3",
+   "https://commons.wikimedia.org/wiki/Special:FilePath/Meditation_Impromptu_01_(ISRC_USUAN1100163).mp3"
   ],
-  "source": "https://incompetech.com/music/royalty-free/music.html?keywords=Comfortable%20Mystery",
-  "credit": "Comfortable Mystery — Kevin MacLeod (incompetech.com)",
+  "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100163",
+  "credit": "Meditation Impromptu 01 — Kevin MacLeod (incompetech.com)",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "licenseName": "CC BY 4.0"
  },
@@ -556,5 +558,6 @@ seek.addEventListener("input",()=>{if(Number.isFinite(audio.duration)&&audio.dur
 ["play","pause","ended","playing"].forEach(e=>audio.addEventListener(e,playbackUI));
 audio.addEventListener("ended",()=>{if(!repeat&&tracks.length>1&&enabled){load((index+1)%tracks.length,true)}else if(!repeat){wantsPlay=false;playbackUI()}});
 audio.addEventListener("error",()=>{if(sourceIndex+1<tracks[index].sources.length){audio.src=tracks[index].sources[++sourceIndex];audio.load();if(wantsPlay)start()}else{wantsPlay=false;status("음원 연결을 확인해 주세요.");playbackUI()}});
+const creditsList=$("ostAllCredits");if(creditsList){tracks.forEach(t=>{const p=document.createElement("p");p.style.margin="6px 0";const a=document.createElement("a");a.href=t.source;a.target="_blank";a.rel="noopener noreferrer";a.textContent=themes[t.theme].place+" · "+t.credit;const l=document.createElement("a");l.href=t.license;l.target="_blank";l.rel="noopener noreferrer";l.textContent=t.licenseName;a.style.textDecoration=l.style.textDecoration="underline";p.append(a,document.createElement("br"),l);creditsList.append(p)})}
 load(0,false);updateVolume();playbackUI();if(enabled)start();
 })();
